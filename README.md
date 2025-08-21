@@ -78,7 +78,7 @@ DB_PASSWORD=tu_contraseña
 ```
 php artisan key:generate
 ```
-La clave generada la tendras que pegar dentro de ".env"
+La clave generada se pega automaticamente en ".env"
 ```
 APP_NAME=Laravel
 APP_ENV=local
@@ -101,4 +101,5 @@ php artisan migrate
 php artisan serve
 ```
 ingresa al  link que te muestra ==> http://127.0.0.1:8000
+
 
