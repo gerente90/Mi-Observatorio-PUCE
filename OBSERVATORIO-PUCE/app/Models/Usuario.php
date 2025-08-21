@@ -55,44 +55,5 @@ class Usuario extends Model
     }
 
     // Formularios
-    public function formularios()
-    {
-        return $this->hasMany(Formulario::class, 'id_usuario', 'id_usuario');
-    }
 
-    // Información de entorno
-    public function informacionEntorno()
-    {
-        return $this->hasMany(InformacionEntorno::class, 'id_usuario', 'id_usuario');
-    }
-
-    // Reportes como analista
-    public function reportes()
-    {
-        return $this->hasMany(Reporte::class, 'id_analista', 'id_usuario');
-    }
-
-    // Competidores
-    public function competidores()
-    {
-        return $this->hasMany(Competidor::class, 'id_usuario', 'id_usuario');
-    }
-
-    // Eventos de negocio
-    public function eventosNegocio()
-    {
-        return $this->hasMany(EventoNegocio::class, 'id_usuario', 'id_usuario');
-    }
-
-    // Notificaciones
-    public function notificaciones()
-    {
-        return $this->hasMany(Notificacion::class, 'id_usuario', 'id_usuario');
-    }
-
-    // Auditoría
-    public function auditorias()
-    {
-        return $this->hasMany(Auditoria::class, 'id_usuario', 'id_usuario');
-    }
 }
