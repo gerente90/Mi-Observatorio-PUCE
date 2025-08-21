@@ -11,6 +11,10 @@ RUN apt-get update && apt-get install -y \
 # Habilitar mod_rewrite de Apache
 RUN a2enmod rewrite
 
+# Cambiar DocumentRoot de Apache a public
+RUN sed -i 's|/var/www/html|/var/www/html/public|g' /etc/apache2/sites-available/000-default.conf
+RUN sed -i 's|/var/www/|/var/www/html/public|g' /etc/apache2/apache2.conf
+
 # Copiar proyecto al contenedor
 COPY . /var/www/html
 
