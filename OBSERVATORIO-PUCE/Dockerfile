@@ -1,7 +1,7 @@
 # Base PHP con Apache
 FROM php:8.2-apache
 
-# Instalar extensiones para Laravel y PostgreSQL
+# Instalar extensiones necesarias para Laravel + PostgreSQL
 RUN apt-get update && apt-get install -y \
     libpq-dev \
     unzip \
@@ -11,10 +11,10 @@ RUN apt-get update && apt-get install -y \
 # Habilitar mod_rewrite de Apache
 RUN a2enmod rewrite
 
-# Copiar tu proyecto al contenedor
+# Copiar proyecto al contenedor
 COPY . /var/www/html
 
-# Permisos para Laravel
+# Permisos necesarios para Laravel
 RUN chown -R www-data:www-data /var/www/html \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
@@ -24,11 +24,11 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 # Instalar dependencias de Laravel
 RUN composer install --no-dev --optimize-autoloader
 
-# Cache de Laravel
+# Cache de Laravel (opcional)
 RUN php artisan config:cache && php artisan route:cache && php artisan view:cache
 
-# Exponer puerto 80
+# Exponer puerto 80 (Apache escucha aquí)
 EXPOSE 80
 
-# Comando para levantar Apache
+# Start Command seguro para Railway
 CMD ["apache2-foreground"]
