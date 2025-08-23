@@ -7,6 +7,7 @@ use App\Models\Usuario;
 use App\Models\Rol;
 use App\Models\Sector;
 use Illuminate\Support\Facades\Hash;
+use App\Rules\BusinessEmail; 
 
 class UsuarioController extends Controller
 {
@@ -26,28 +27,28 @@ class UsuarioController extends Controller
     }
 
     // Guardar usuario
-    public function store(Request $request)
-    {
-        $request->validate([
-            'nombre_empresa' => 'required|string|max:150',
-            'correo' => 'required|email|unique:usuarios,correo',
-            'contrasena_hash' => 'required|min:6',
-            'id_rol' => 'required|exists:roles,id_rol',
-            'id_sector' => 'nullable|exists:sectores,id_sector',
-        ]);
+   public function store(Request $request)
+{
+    $request->validate([
+        'nombre_empresa' => 'required|string|max:150',
+        'correo' => ['required', 'email', 'unique:usuarios,correo', new BusinessEmail()], // ← Aquí aplicas la regla
+        'contrasena_hash' => 'required|min:6',
+        'id_rol' => 'required|exists:roles,id_rol',
+        'id_sector' => 'nullable|exists:sectores,id_sector',
+    ]);
 
         Usuario::create([
-            'nombre_empresa' => $request->nombre_empresa,
-            'correo' => $request->correo,
-            'contrasena_hash' => Hash::make($request->contrasena_hash),
-            'id_rol' => $request->id_rol,
-            'id_sector' => $request->id_sector,
-            'configuracion' => json_encode([]), // mejor json_encode vacío
-            'estado_verificacion_correo' => false,
-        ]);
+        'nombre_empresa' => $request->nombre_empresa,
+        'correo' => $request->correo,
+        'contrasena_hash' => Hash::make($request->contrasena_hash),
+        'id_rol' => $request->id_rol,
+        'id_sector' => $request->id_sector,
+        'configuracion' => json_encode([]),
+        'estado_verificacion_correo' => false,
+    ]);
 
-        return redirect()->route('usuarios.index')->with('success', 'Usuario creado correctamente.');
-    }
+    return redirect()->route('usuarios.index')->with('success', 'Usuario creado correctamente.');
+}
 
     // Editar usuario
     public function edit(Usuario $usuario)
