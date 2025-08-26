@@ -63,7 +63,7 @@ class UsuarioController extends Controller
     {
         $request->validate([
             'nombre_empresa' => 'required|string|max:150',
-            'correo' => 'required|email|unique:usuarios,correo,'.$usuario->id_usuario.',id_usuario',
+            'correo' => ['required', 'email', 'unique:usuarios,correo,' .$usuario->id_usuario.',id_usuario', new BusinessEmail(),],
             'id_rol' => 'required|exists:roles,id_rol',
             'id_sector' => 'nullable|exists:sectores,id_sector',
         ]);
