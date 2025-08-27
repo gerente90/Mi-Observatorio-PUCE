@@ -34,7 +34,7 @@ class SectorController extends Controller
         ]);
 
         Sector::create($request->all());
-        return redirect()->route('sectores.index')->with('success','Se creo el sector de forma correcta');
+        return redirect()->route('sectores.index')->with('success', 'Se creo el sector de forma correcta');
     }
 
     /**
@@ -59,11 +59,11 @@ class SectorController extends Controller
     public function update(Request $request, Sector $sector)
     {
         $request->validate([
-            'nombre_sector'=> 'required|max:100|unique:sectores,nombre_sector,' . $sector->id_sector . ',id_sector',
+            'nombre_sector' => 'required|max:100|unique:sectores,nombre_sector,' . $sector->id_sector . ',id_sector',
             'descripcion_sector' => 'nullable'
         ]);
         $sector->update($request->all());
-        return redirect()->route('sectores.index')->with('success','Se actualizo el sector de forma correcta');
+        return redirect()->route('sectores.index')->with('success', 'Se actualizo el sector de forma correcta');
     }
 
     /**
@@ -71,7 +71,9 @@ class SectorController extends Controller
      */
     public function destroy(Sector $sector)
     {
-        $sector ->delete();
-        return redirect()->route('sectores.index')->with('success','Se elimino el sector de forma correcta');
+        $sector->delete();
+        return redirect()->route('sectores.index')->with('success', 'Se elimino el sector de forma correcta');
     }
+
+
 }

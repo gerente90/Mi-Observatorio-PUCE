@@ -41,6 +41,10 @@
                                                 data-bs-toggle="tooltip" data-bs-placement="top" title="Editar">
                                                 <i class="bi bi-pencil-square"></i>
                                             </a>
+                                            <a href="{{ route('sectores.show', $sector) }}" class="btn btn-warning btn-sm"
+                                                data-bs-toggle="tooltip" data-bs-placement="top" title="VER">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
                                             <form action="{{ route('sectores.destroy', $sector) }}" method="POST"
                                                 style="display:inline;">
                                                 @csrf
