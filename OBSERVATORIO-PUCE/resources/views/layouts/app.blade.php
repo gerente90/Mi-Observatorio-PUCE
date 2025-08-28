@@ -14,7 +14,8 @@
             <a class="navbar-brand" href="{{ url('/') }}">OBSERVATORIO PUCE</a>
             <div class="navbar-nav">
                 <a class="nav-link" href="{{ route('sectores.index') }}">Sectores</a>
-                <a class="nav-link" href="{{ route('usuarios.index') }}">usuarios</a>
+                <a class="nav-link" href="{{ route('usuarios.index') }}">Usuarios</a>
+                <a class="nav-link" href="{{ route('dashboard') }}">Noticias</a>
 
             </div>
         </div>

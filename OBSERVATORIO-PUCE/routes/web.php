@@ -3,6 +3,7 @@
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SectorController;
+use App\Http\Controllers\DashboardController;
 use Mockery\Generator\Parameter;
 
 Route::get('/', function () {
@@ -12,3 +13,7 @@ Route::get('/', function () {
 
 Route::resource('usuarios', UsuarioController::class);
 Route::resource('sectores',SectorController::class) ->parameters(['sectores' => 'sector']);
+// routes/web.php
+
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
